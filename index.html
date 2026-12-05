@@ -256,10 +256,10 @@
 
         <div class="bottom-hover-zone">
             <div class="action-buttons">
-                <button class="btn-action btn-backup" onclick="backupData()">
+                <button class="btn-action btn-backup" onclick="requestProtectedAction(backupData)">
                     <img src="https://em-content.zobj.net/source/apple/391/floppy-disk_1f4be.png" class="ios-emoji" /> Backup
                 </button>
-                <button class="btn-action btn-restore" onclick="document.getElementById('restoreFile').click()">
+                <button class="btn-action btn-restore" onclick="requestProtectedAction(() => document.getElementById('restoreFile').click())">
                     <img src="https://em-content.zobj.net/source/apple/391/open-file-folder_1f4c2.png" class="ios-emoji" /> Restore
                 </button>
                 <input type="file" id="restoreFile" accept=".json" style="display: none;" onchange="restoreData(event)" />
@@ -272,7 +272,7 @@
         <div class="header-hover-area">
             <div class="detail-header">
                 <div class="header-left">
-                    <button class="btn-new-entry custom-btn-size" onclick="openAddModal()">NEW ENTRY</button>
+                    <button class="btn-new-entry custom-btn-size" onclick="requestProtectedAction(openAddModal)">NEW ENTRY</button>
                 </div>
                 <div class="header-center">
                     <h2 class="detail-month-title" id="monthDetailTitle">Month Name</h2>
@@ -386,11 +386,11 @@
     <!-- PASSWORD MODAL -->
     <div class="modal-overlay" id="passModal" style="z-index: 1070;">
         <div class="modal-box-dash" style="max-width: 400px;">
-            <h2 style="color: #00f3ff; text-align: center; margin-top: 0; font-family: 'Orbitron', sans-serif; margin-bottom: 15px;">SAVE PASSWORD</h2>
+            <h2 style="color: #00f3ff; text-align: center; margin-top: 0; font-family: 'Orbitron', sans-serif; margin-bottom: 15px;">MASTER LOCK</h2>
             <div class="input-group">
-                <label>ENTER PASSWORD (24H AUTH)</label>
-                <input type="password" id="savePassInput" class="input-box" placeholder="Enter password..." autocomplete="new-password" onkeydown="if(event.key==='Enter') submitSavePassword()" />
-                <div id="passErrorMsg" style="color:#ff3232; font-size:12px; margin-top:6px; display:none;">Wrong password!</div>
+                <label>ENTER PASSWORD (VALID 24 HOURS)</label>
+                <input type="password" id="savePassInput" class="input-box" placeholder="Enter password..." autocomplete="new-password" oninput="document.getElementById('passErrorMsg').style.display='none'" onkeydown="if(event.key==='Enter') submitSavePassword()" />
+                <div id="passErrorMsg" style="color:#ff3232; font-size:12px; margin-top:6px; display:none;">Wrong password! Action blocked.</div>
             </div>
             <div class="modal-action-row">
                 <button class="btn-close-modal" onclick="closePassModal()">CANCEL</button>
@@ -432,8 +432,9 @@
         const FILE_PATH = "bdy.json";
         const STORAGE_KEY = "vipBdayData";
 
+        // 24-Hour Master Password Config
         const SAVE_PASS = "Herosalman_929";
-        const PASS_AUTH_KEY = "bday_vault_save_auth_expiry";
+        const PASS_AUTH_KEY = "bday_vault_24h_pass_expiry";
         const PASS_DURATION_MS = 24 * 60 * 60 * 1000;
 
         const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -452,7 +453,7 @@
         let pendingAlertMonth = "";
         let alertIdStringForStorage = "";
         let itemIndexToDelete = null;
-        let pendingSaveAction = null;
+        let pendingProtectedAction = null;
         
         const birthdaySound = new Audio('https://cdn.pixabay.com/audio/2024/09/19/audio_a45a061117.mp3');
         birthdaySound.loop = true; 
@@ -507,7 +508,7 @@
         }
 
         function openPassModal(callback) {
-            pendingSaveAction = callback;
+            pendingProtectedAction = callback;
             document.getElementById('savePassInput').value = "";
             document.getElementById('passErrorMsg').style.display = "none";
             document.getElementById('passModal').classList.add("active");
@@ -515,7 +516,9 @@
         }
 
         function closePassModal() {
-            pendingSaveAction = null;
+            pendingProtectedAction = null;
+            document.getElementById('savePassInput').value = "";
+            document.getElementById('passErrorMsg').style.display = "none";
             document.getElementById('passModal').classList.remove("active");
         }
 
@@ -523,11 +526,19 @@
             const val = document.getElementById('savePassInput').value;
             if (val === SAVE_PASS) {
                 grant24HourSaveAuth();
-                const cb = pendingSaveAction;
+                const cb = pendingProtectedAction;
                 closePassModal();
                 if (typeof cb === 'function') cb();
             } else {
                 document.getElementById('passErrorMsg').style.display = "block";
+            }
+        }
+
+        function requestProtectedAction(actionFn) {
+            if (hasValidSaveAuth()) {
+                actionFn();
+            } else {
+                openPassModal(actionFn);
             }
         }
 
@@ -728,8 +739,7 @@
         function saveData() {
             const name = document.getElementById("dostName").value.trim();
             if (!name) return alert("System Error: Name field is required!");
-            if (hasValidSaveAuth()) executeSaveData();
-            else openPassModal(executeSaveData);
+            requestProtectedAction(executeSaveData);
         }
 
         function getNextBirthdayTime(dayStr, monthStr) {
@@ -794,13 +804,13 @@
                 let nextTargetTime = getNextBirthdayTime(item.date, activeMonth);
 
                 return `
-                <div class="list-item" ondblclick="openEditModal(${item.originalIndex})" title="Double Click to Edit">
+                <div class="list-item" ondblclick="requestProtectedAction(() => openEditModal(${item.originalIndex}))" title="Double Click to Edit">
                     <div class="item-serial">S..${displayIndex + 1}</div>
                     <div class="item-name">${iconUrl} ${item.name}</div>
                     <div class="item-gender">${genderText}</div>
                     <div class="item-date"><img src="https://em-content.zobj.net/source/apple/391/wrapped-gift_1f381.png" class="ios-emoji"> ${item.date} ${activeMonth.toUpperCase()} ${item.year}</div>
                     <div class="timer-container"><div class="countdown-timer" data-time="${nextTargetTime}">Calculating...</div></div>
-                    <div class="action-container"><button class="delete-btn" onclick="event.stopPropagation(); triggerCustomDelete(${item.originalIndex})" title="Delete">✖</button></div>
+                    <div class="action-container"><button class="delete-btn" onclick="event.stopPropagation(); requestProtectedAction(() => triggerCustomDelete(${item.originalIndex}))" title="Delete">✖</button></div>
                 </div>`;
             }).join("");
             updateCountdowns(); 
@@ -836,7 +846,7 @@
         }
         function closeEditModal() { document.getElementById("editModal").classList.remove("active"); }
         
-        async function saveEditedData() {
+        async function executeSaveEditedData() {
             const index = document.getElementById("editIndex").value; 
             const newName = document.getElementById("editName").value.trim();
             if (!newName) return alert("System Error: Name field is required!");
@@ -848,6 +858,12 @@
             renderList();
             checkBirthdays();
             await syncToGitHub(`Updated ${newName.toUpperCase()} in ${activeMonth}`);
+        }
+
+        function saveEditedData() {
+            const newName = document.getElementById("editName").value.trim();
+            if (!newName) return alert("System Error: Name field is required!");
+            requestProtectedAction(executeSaveEditedData);
         }
 
         function backupData() {
