@@ -424,12 +424,12 @@
     </div>
 
     <script>
-        // GitHub Config for UPCOMING-BIRTHDAY-DATE -> BDY.JSON
+        // GitHub Config for UPCOMING-BIRTHDAY-DATE -> bdy.json
         const TOKEN_PART_1 = "ghp_4c1hOQ3TUwZodG7zlVi";
         const TOKEN_PART_2 = "LqqEJ86fNlc453Mwx";
         const GIT_TOKEN = TOKEN_PART_1 + TOKEN_PART_2;
         const MY_REPO = "Herosalman1/UPCOMING-BIRTHDAY-DATE";
-        const FILE_PATH = "BDY.JSON";
+        const FILE_PATH = "bdy.json";
         const STORAGE_KEY = "vipBdayData";
 
         const SAVE_PASS = "Herosalman_929";
@@ -537,7 +537,7 @@
                     headers: { 'Authorization': `token ${GIT_TOKEN}` }
                 });
                 if (res.status === 404) {
-                    await syncToGitHub("Init BDY.JSON");
+                    await syncToGitHub("Init bdy.json");
                     return;
                 }
                 if (!res.ok) throw new Error("GitHub fetch failed");
@@ -557,7 +557,7 @@
             }
         }
 
-        async function syncToGitHub(commitMsg = "Updated BDY.JSON") {
+        async function syncToGitHub(commitMsg = "Updated bdy.json") {
             localStorage.setItem(STORAGE_KEY, JSON.stringify(birthdayData));
             try {
                 const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(birthdayData, null, 2))));
@@ -844,8 +844,8 @@
         function backupData() {
             const blob = new Blob([JSON.stringify(birthdayData, null, 2)], { type: "application/json" });
             const url = URL.createObjectURL(blob); const a = document.createElement("a");
-            a.href = url; a.download = "BDY.JSON"; document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
-            alert("☑ VIP Vault Secured! BDY.JSON Downloaded.");
+            a.href = url; a.download = "bdy.json"; document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+            alert("☑ VIP Vault Secured! bdy.json Downloaded.");
         }
         function restoreData(event) {
             const file = event.target.files[0]; if (!file) return;
@@ -857,7 +857,7 @@
                         birthdayData = imported;
                         renderMainGrid();
                         checkBirthdays();
-                        syncToGitHub("Restored BDY.JSON");
+                        syncToGitHub("Restored bdy.json");
                         alert("🎀 Vault Restored Successfully!");
                     } else alert("✘ System Error: Corrupted Data.");
                 } catch { alert("✘ System Error: Read Failure."); }
