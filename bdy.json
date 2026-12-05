@@ -34,3 +34,35 @@
     { "name": "NEHA", "date": "24", "year": "2026", "gender": "girl", "pinned": false },
     { "name": "LAXMI", "date": "24", "year": "2026", "gender": "girl", "pinned": false },
     { "name": "TARUN", "date": "26", "year": "2026", "gender": "boy", "pinned": false }
+  ],
+  "August": [
+    { "name": "KHUTE", "date": "06", "year": "2026", "gender": "girl", "pinned": false },
+    { "name": "SHEETAL", "date": "12", "year": "2026", "gender": "girl", "pinned": false },
+    { "name": "VISHESH KOMAL", "date": "12", "year": "2026", "gender": "boy", "pinned": false },
+    { "name": "KAJAL INSTA", "date": "13", "year": "2026", "gender": "girl", "pinned": false },
+    { "name": "SUMITRA", "date": "15", "year": "2026", "gender": "girl", "pinned": false },
+    { "name": "PRINCE", "date": "25", "year": "2026", "gender": "boy", "pinned": false }
+  ],
+  "September": [
+    { "name": "SIROHA", "date": "21", "year": "2026", "gender": "girl", "pinned": false }
+  ],
+  "October": [
+    { "name": "ABHISHEK", "date": "05", "year": "2026", "gender": "boy", "pinned": false }
+  ],
+  "November": [
+    { "name": "AKRITI", "date": "06", "year": "2026", "gender": "girl", "pinned": false },
+    { "name": "TANYA JAISWAL", "date": "14", "year": "2026", "gender": "girl", "pinned": false },
+    { "name": "SHIVANGI", "date": "15", "year": "2026", "gender": "boy", "pinned": false },
+    { "name": "HIMANSHU", "date": "22", "year": "2026", "gender": "boy", "pinned": false },
+    { "name": "VANSH CLG", "date": "27", "year": "2026", "gender": "boy", "pinned": false },
+    { "name": "R.G-583", "date": "27", "year": "2026", "gender": "girl", "pinned": false }
+  ],
+  "December": [
+    { "name": "SALMAN", "date": "10", "year": "2026", "gender": "boy", "pinned": false },
+    { "name": "HONEY", "date": "21", "year": "2026", "gender": "girl", "pinned": false },
+    { "name": "JANVI", "date": "26", "year": "2026", "gender": "girl", "pinned": false },
+    { "name": "PINKU", "date": "27", "year": "2026", "gender": "girl", "pinned": false },
+    { "name": "NANDANI", "date": "28", "year": "2026", "gender": "girl", "pinned": false },
+    { "name": "DIKSHA", "date": "30", "year": "2026", "gender": "girl", "pinned": false }
+  ]
+}
