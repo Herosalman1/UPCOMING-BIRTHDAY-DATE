@@ -552,7 +552,14 @@
                     checkBirthdays(true);
                 }
             } catch (e) {
+                const cached = localStorage.getItem(STORAGE_KEY);
+                if (cached) {
+                    try {
+                        birthdayData = JSON.parse(cached) || {};
+                    } catch (_) {}
+                }
                 renderMainGrid();
+                if (activeMonth) renderList();
                 checkBirthdays(true);
             }
         }
@@ -570,7 +577,9 @@
                 });
                 if (res.ok) {
                     const updated = await res.json();
-                    fileSha = updated.content.sha;
+                    if (updated && updated.content && updated.content.sha) {
+                        fileSha = updated.content.sha;
+                    }
                 }
             } catch (e) {}
         }
@@ -701,7 +710,7 @@
 
         function getSelectedGender(groupName) { return document.querySelector(`input[name="${groupName}"]:checked`).value; }
 
-        function executeSaveData() {
+        async function executeSaveData() {
             const name = document.getElementById("dostName").value.trim();
             const gender = getSelectedGender("dostGender");
             if (!name) return alert("System Error: Name field is required!");
@@ -713,7 +722,7 @@
             closeAddModal();
             renderList();
             checkBirthdays();
-            syncToGitHub(`Added ${name.toUpperCase()} in ${activeMonth}`);
+            await syncToGitHub(`Added ${name.toUpperCase()} in ${activeMonth}`);
         }
 
         function saveData() {
@@ -799,7 +808,7 @@
 
         function triggerCustomDelete(index) { itemIndexToDelete = index; document.getElementById("deleteConfirmModal").classList.add("active"); }
         function closeDeleteModal() { document.getElementById("deleteConfirmModal").classList.remove("active"); itemIndexToDelete = null; }
-        function confirmDelete() {
+        async function confirmDelete() {
             if (itemIndexToDelete !== null) {
                 const removed = birthdayData[activeMonth][itemIndexToDelete];
                 birthdayData[activeMonth].splice(itemIndexToDelete, 1);
@@ -807,7 +816,7 @@
                 renderList();
                 checkBirthdays();
                 closeDeleteModal();
-                syncToGitHub(`Deleted ${removed ? removed.name : 'record'} in ${activeMonth}`);
+                await syncToGitHub(`Deleted ${removed ? removed.name : 'record'} in ${activeMonth}`);
             }
         }
 
@@ -827,7 +836,7 @@
         }
         function closeEditModal() { document.getElementById("editModal").classList.remove("active"); }
         
-        function saveEditedData() {
+        async function saveEditedData() {
             const index = document.getElementById("editIndex").value; 
             const newName = document.getElementById("editName").value.trim();
             if (!newName) return alert("System Error: Name field is required!");
@@ -838,7 +847,7 @@
             closeEditModal();
             renderList();
             checkBirthdays();
-            syncToGitHub(`Updated ${newName.toUpperCase()} in ${activeMonth}`);
+            await syncToGitHub(`Updated ${newName.toUpperCase()} in ${activeMonth}`);
         }
 
         function backupData() {
@@ -850,14 +859,14 @@
         function restoreData(event) {
             const file = event.target.files[0]; if (!file) return;
             const reader = new FileReader();
-            reader.onload = function(e) {
+            reader.onload = async function(e) {
                 try {
                     const imported = JSON.parse(e.target.result);
                     if (typeof imported === "object" && imported !== null && !Array.isArray(imported)) {
                         birthdayData = imported;
                         renderMainGrid();
                         checkBirthdays();
-                        syncToGitHub("Restored bdy.json");
+                        await syncToGitHub("Restored bdy.json");
                         alert("🎀 Vault Restored Successfully!");
                     } else alert("✘ System Error: Corrupted Data.");
                 } catch { alert("✘ System Error: Read Failure."); }
