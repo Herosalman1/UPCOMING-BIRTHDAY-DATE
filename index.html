@@ -818,29 +818,36 @@
 
         function updateCountdowns() {
             const elements = document.querySelectorAll('.countdown-timer');
-            const now = new Date().getTime();
+            const nowDate = new Date();
+            const now = nowDate.getTime();
+            const todayStart = new Date(nowDate.getFullYear(), nowDate.getMonth(), nowDate.getDate()).getTime();
 
             elements.forEach(el => {
-                const nextBdayTime = parseInt(el.getAttribute('data-time'));
-                const diff = nextBdayTime - now;
+                const dayStr = el.getAttribute('data-day');
+                const monthStr = el.getAttribute('data-month');
+                const bdayMonthIndex = months.indexOf(monthStr);
+                const bdayDay = parseInt(dayStr);
 
-                if (diff <= 0 && diff > -(24 * 60 * 60 * 1000)) {
+                // Current calendar year's birthday start (00:00:00)
+                const thisYearBdayStart = new Date(nowDate.getFullYear(), bdayMonthIndex, bdayDay, 0, 0, 0).getTime();
+
+                if (thisYearBdayStart === todayStart) {
+                    // Today is the birthday
                     el.innerHTML = "🎂 IT'S TODAY! 🎂";
                     el.classList.add('today-glow');
-                } else if (diff < 0) {
-                    el.innerHTML = "⏲ PASSED";
+                } else if (thisYearBdayStart < todayStart) {
+                    // Birthday already passed this year -> show days passed in Hindi
+                    const elapsed = todayStart - thisYearBdayStart;
+                    const days = Math.floor(elapsed / (1000 * 60 * 60 * 24));
+
+                    el.innerHTML = `⏲ ${days} DAY बीत गए !!`;
                     el.classList.remove('today-glow');
                 } else {
+                    // Birthday is upcoming this year -> show days remaining in Hindi
+                    const diff = thisYearBdayStart - todayStart;
                     const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-                    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-                    const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-                    const seconds = Math.floor((diff % (1000 * 60)) / 1000);
                     
-                    let h = hours < 10 ? "0" + hours : hours;
-                    let m = minutes < 10 ? "0" + minutes : minutes;
-                    let s = seconds < 10 ? "0" + seconds : seconds;
-                    
-                    el.innerHTML = `⏲ ${days}D ${h}H ${m}M ${s}S`;
+                    el.innerHTML = `⏲ ${days} DAY बाकी है !!`;
                     el.classList.remove('today-glow');
                 }
 
@@ -849,8 +856,6 @@
                 if (row) {
                     const statusBadge = row.querySelector('.status-badge');
                     if (statusBadge) {
-                        const dayStr = statusBadge.getAttribute('data-day');
-                        const monthStr = statusBadge.getAttribute('data-month');
                         const statusInfo = getBirthdayStatus(dayStr, monthStr);
                         statusBadge.textContent = statusInfo.text;
                         statusBadge.className = `status-badge ${statusInfo.className}`;
@@ -877,7 +882,6 @@
             container.innerHTML = dataWithIndex.map((item, displayIndex) => {
                 let iconUrl = item.gender === 'girl' ? "👩🏻" : "👦🏻";
                 let genderText = item.gender === 'girl' ? "GIRL" : "BOY";
-                let nextTargetTime = getNextBirthdayTime(item.date, activeMonth);
                 let statusInfo = getBirthdayStatus(item.date, activeMonth);
 
                 return `
@@ -886,7 +890,7 @@
                     <div class="item-name">${iconUrl} ${item.name}</div>
                     <div class="item-gender">${genderText}</div>
                     <div class="item-date"><img src="https://em-content.zobj.net/source/apple/391/wrapped-gift_1f381.png" class="ios-emoji"> ${item.date} ${activeMonth.toUpperCase()} ${item.year}</div>
-                    <div class="timer-container"><div class="countdown-timer" data-time="${nextTargetTime}">Calculating...</div></div>
+                    <div class="timer-container"><div class="countdown-timer" data-day="${item.date}" data-month="${activeMonth}">Calculating...</div></div>
                     <div class="status-container"><span class="status-badge ${statusInfo.className}" data-day="${item.date}" data-month="${activeMonth}">${statusInfo.text}</span></div>
                     <div class="action-container"><button class="delete-btn" onclick="event.stopPropagation(); requestProtectedAction(() => triggerCustomDelete(${item.originalIndex}))" title="Delete">✖</button></div>
                 </div>`;
