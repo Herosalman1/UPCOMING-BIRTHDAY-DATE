@@ -76,25 +76,70 @@
 
         .detail-content { width: 95%; max-width: 1600px; margin: 20px auto 40px auto; padding: 0 20px; animation: fadeIn 0.5s ease forwards; }
 
-        .list-header-row { display: grid; grid-template-columns: 80px 2.5fr 1fr 1.5fr 250px 60px; gap: 20px; padding: 15px 25px; background: rgba(10, 15, 25, 0.8); border-radius: 12px; margin-bottom: 15px; border: 1px solid rgba(0, 243, 255, 0.2); font-family: 'Orbitron', sans-serif; color: #00f3ff; font-size: 14px; font-weight: 700; letter-spacing: 1px; align-items: center; }
-        .list-header-row > div:nth-child(1) { text-align: left; } .list-header-row > div:nth-child(2) { text-align: left; } .list-header-row > div:nth-child(3) { text-align: left; } .list-header-row > div:nth-child(4) { text-align: left; } .list-header-row > div:nth-child(5) { text-align: center; } .list-header-row > div:nth-child(6) { text-align: right; }
+        /* Updated Grid Columns: Balanced Auto-Column Space System */
+        .list-header-row { display: grid; grid-template-columns: 75px minmax(140px, 1.3fr) minmax(90px, 0.8fr) minmax(180px, 1.3fr) minmax(190px, 1.2fr) minmax(140px, 1fr) 60px; gap: 15px; padding: 15px 25px; background: rgba(10, 15, 25, 0.8); border-radius: 12px; margin-bottom: 15px; border: 1px solid rgba(0, 243, 255, 0.2); font-family: 'Orbitron', sans-serif; color: #00f3ff; font-size: 14px; font-weight: 700; letter-spacing: 1px; align-items: center; }
+        .list-header-row > div:nth-child(1) { text-align: left; }
+        .list-header-row > div:nth-child(2) { text-align: left; }
+        .list-header-row > div:nth-child(3) { text-align: left; }
+        .list-header-row > div:nth-child(4) { text-align: left; }
+        .list-header-row > div:nth-child(5) { text-align: center; }
+        .list-header-row > div:nth-child(6) { text-align: center; }
+        .list-header-row > div:nth-child(7) { text-align: right; }
 
-        .list-item { background: rgba(20, 25, 40, 0.6); backdrop-filter: blur(10px); padding: 20px 25px; border-radius: 16px; margin-bottom: 15px; display: grid; grid-template-columns: 80px 2.5fr 1fr 1.5fr 250px 60px; gap: 20px; align-items: center; border: 1px solid rgba(255, 255, 255, 0.1); transition: all 0.3s; cursor: pointer; }
+        .list-item { background: rgba(20, 25, 40, 0.6); backdrop-filter: blur(10px); padding: 20px 25px; border-radius: 16px; margin-bottom: 15px; display: grid; grid-template-columns: 75px minmax(140px, 1.3fr) minmax(90px, 0.8fr) minmax(180px, 1.3fr) minmax(190px, 1.2fr) minmax(140px, 1fr) 60px; gap: 15px; align-items: center; border: 1px solid rgba(255, 255, 255, 0.1); transition: all 0.3s; cursor: pointer; }
         .list-item:hover { transform: translateX(5px); background: rgba(30, 38, 60, 0.8); border-color: rgba(0, 243, 255, 0.4); box-shadow: 0 5px 25px rgba(0, 243, 255, 0.15); }
 
-        .item-serial { font-family: 'Orbitron', sans-serif; font-weight: 700; color: #94a3b8; font-size: 16px; text-align: left; }
-        .item-name { font-size: 18px; font-weight: 700; color: #fff; display: flex; align-items: center; gap: 10px; letter-spacing: 0.5px; text-transform: uppercase; text-align: left; justify-content: flex-start; }
-        .item-gender { display: flex; align-items: center; justify-content: flex-start; font-weight: 600; color: #cbd5e1; }
-        .item-date { font-size: 16px; font-weight: 600; color: #cbd5e1; display: flex; align-items: center; justify-content: flex-start; gap: 8px; }
+        .item-serial { font-family: 'Orbitron', sans-serif; font-weight: 700; color: #94a3b8; font-size: 16px; text-align: left; white-space: nowrap; }
+        .item-name { font-size: 18px; font-weight: 700; color: #fff; display: flex; align-items: center; gap: 10px; letter-spacing: 0.5px; text-transform: uppercase; text-align: left; justify-content: flex-start; min-width: 0; word-break: break-word; }
+        .item-gender { display: flex; align-items: center; justify-content: flex-start; font-weight: 600; color: #cbd5e1; white-space: nowrap; }
+        .item-date { font-size: 16px; font-weight: 600; color: #cbd5e1; display: flex; align-items: center; justify-content: flex-start; gap: 8px; white-space: nowrap; }
         
         .timer-container { display: flex; justify-content: center; width: 100%; }
-        .countdown-timer { color: #fff; font-size: 18px; font-weight: 700; font-family: 'Poppins', sans-serif; display: flex; align-items: center; justify-content: center; gap: 8px; letter-spacing: 1px; width: 100%; max-width: 250px; text-transform: uppercase; }
+        .countdown-timer { color: #fff; font-size: 18px; font-weight: 700; font-family: 'Poppins', sans-serif; display: flex; align-items: center; justify-content: center; gap: 8px; letter-spacing: 1px; width: 100%; white-space: nowrap; text-transform: uppercase; }
+        
+        .timer-container { display: flex; justify-content: center; width: 100%; }
+        .countdown-timer { color: #fff; font-size: 18px; font-weight: 700; font-family: 'Poppins', sans-serif; display: flex; align-items: center; justify-content: center; gap: 8px; letter-spacing: 1px; width: 100%; max-width: 240px; text-transform: uppercase; }
         
         .countdown-timer.today-glow { 
             color: #00ff88;
             font-weight: 800;
             text-shadow: none;
             animation: none;
+        }
+
+        /* STATUS BADGE STYLES */
+        .status-container { display: flex; justify-content: center; align-items: center; width: 100%; }
+        .status-badge {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 8px 14px;
+            border-radius: 10px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 135px;
+        }
+        .status-complete {
+            background: rgba(0, 255, 136, 0.12);
+            color: #00ff88;
+            border: 1px solid rgba(0, 255, 136, 0.4);
+            box-shadow: 0 0 12px rgba(0, 255, 136, 0.15);
+        }
+        .status-coming-soon {
+            background: rgba(0, 243, 255, 0.12);
+            color: #00f3ff;
+            border: 1px solid rgba(0, 243, 255, 0.4);
+            box-shadow: 0 0 12px rgba(0, 243, 255, 0.15);
+        }
+        .status-today {
+            background: rgba(245, 158, 11, 0.18);
+            color: #fbbf24;
+            border: 1px solid rgba(251, 191, 36, 0.5);
+            box-shadow: 0 0 14px rgba(251, 191, 36, 0.25);
         }
 
         .action-container { display: flex; justify-content: flex-end; width: 100%; }
@@ -290,6 +335,7 @@
                 <div>GENDER</div>
                 <div>BIRTHDAY DATE</div>
                 <div>TIME LEFT</div>
+                <div>STATUS</div>
                 <div>ACTION</div>
             </div>
             <div id="bdayListContainer"></div>
@@ -753,6 +799,23 @@
             return nextBday.getTime();
         }
 
+        // Helper function to get birthday status for the current calendar year
+        function getBirthdayStatus(dayStr, monthStr) {
+            const bdayMonthIndex = months.indexOf(monthStr);
+            const bdayDay = parseInt(dayStr);
+            const now = new Date();
+            const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+            const thisYearBday = new Date(now.getFullYear(), bdayMonthIndex, bdayDay).getTime();
+
+            if (thisYearBday < todayStart) {
+                return { text: "COMPLETE", className: "status-complete" };
+            } else if (thisYearBday === todayStart) {
+                return { text: "TODAY!", className: "status-today" };
+            } else {
+                return { text: "COMING SOON", className: "status-coming-soon" };
+            }
+        }
+
         function updateCountdowns() {
             const elements = document.querySelectorAll('.countdown-timer');
             const now = new Date().getTime();
@@ -780,6 +843,19 @@
                     el.innerHTML = `⏲ ${days}D ${h}H ${m}M ${s}S`;
                     el.classList.remove('today-glow');
                 }
+
+                // Live-update status badge in the same row
+                const row = el.closest('.list-item');
+                if (row) {
+                    const statusBadge = row.querySelector('.status-badge');
+                    if (statusBadge) {
+                        const dayStr = statusBadge.getAttribute('data-day');
+                        const monthStr = statusBadge.getAttribute('data-month');
+                        const statusInfo = getBirthdayStatus(dayStr, monthStr);
+                        statusBadge.textContent = statusInfo.text;
+                        statusBadge.className = `status-badge ${statusInfo.className}`;
+                    }
+                }
             });
         }
 
@@ -802,6 +878,7 @@
                 let iconUrl = item.gender === 'girl' ? "👩🏻" : "👦🏻";
                 let genderText = item.gender === 'girl' ? "GIRL" : "BOY";
                 let nextTargetTime = getNextBirthdayTime(item.date, activeMonth);
+                let statusInfo = getBirthdayStatus(item.date, activeMonth);
 
                 return `
                 <div class="list-item" ondblclick="requestProtectedAction(() => openEditModal(${item.originalIndex}))" title="Double Click to Edit">
@@ -810,6 +887,7 @@
                     <div class="item-gender">${genderText}</div>
                     <div class="item-date"><img src="https://em-content.zobj.net/source/apple/391/wrapped-gift_1f381.png" class="ios-emoji"> ${item.date} ${activeMonth.toUpperCase()} ${item.year}</div>
                     <div class="timer-container"><div class="countdown-timer" data-time="${nextTargetTime}">Calculating...</div></div>
+                    <div class="status-container"><span class="status-badge ${statusInfo.className}" data-day="${item.date}" data-month="${activeMonth}">${statusInfo.text}</span></div>
                     <div class="action-container"><button class="delete-btn" onclick="event.stopPropagation(); requestProtectedAction(() => triggerCustomDelete(${item.originalIndex}))" title="Delete">✖</button></div>
                 </div>`;
             }).join("");
